@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskPulse — Smart Task Reminder</title>
+  <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@300;400;500;600;700;800&family=Nunito:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<!-- ==================== NAVBAR ==================== -->
+<nav class="navbar" role="navigation" aria-label="Main navigation">
+  <a class="nav-logo" href="#" onclick="showPage('home')">
+    ⏰ Task<span>Pulse</span><span class="dot">.</span>
+  </a>
+  <div class="nav-links">
+    <a href="#" onclick="showPage('home')"         class="active" id="nav-home">Home</a>
+    <a href="#" onclick="showPage('dashboard')"              id="nav-dashboard">Dashboard</a>
+    <a href="#" onclick="showPage('add-task')"               id="nav-add-task">Add Task</a>
+    <a href="#" onclick="showPage('my-tasks')"               id="nav-my-tasks">My Tasks</a>
+    <a href="#" onclick="showPage('reminders')"              id="nav-reminders">Reminders</a>
+    <a href="#" onclick="showPage('how-it-works')"           id="nav-how-it-works">How It Works</a>
+    <a href="#" onclick="showPage('about')"                  id="nav-about">About</a>
+    <a href="#" onclick="showPage('contact')" class="nav-cta" id="nav-contact">Contact</a>
+  </div>
+  <button class="hamburger" onclick="toggleMobile()" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#" onclick="showPage('home');toggleMobile()"         id="mnav-home">Home</a>
+  <a href="#" onclick="showPage('dashboard');toggleMobile()"    id="mnav-dashboard">Dashboard</a>
+  <a href="#" onclick="showPage('add-task');toggleMobile()"     id="mnav-add-task">Add Task</a>
+  <a href="#" onclick="showPage('my-tasks');toggleMobile()"     id="mnav-my-tasks">My Tasks</a>
+  <a href="#" onclick="showPage('reminders');toggleMobile()"    id="mnav-reminders">Reminders</a>
+  <a href="#" onclick="showPage('how-it-works');toggleMobile()" id="mnav-how-it-works">How It Works</a>
+  <a href="#" onclick="showPage('about');toggleMobile()"        id="mnav-about">About</a>
+  <a href="#" onclick="showPage('contact');toggleMobile()"      id="mnav-contact">Contact</a>
+</div>
+
+<main>
+
+  <!-- ========== PAGE 1: HOME ========== -->
+  <section class="page active" id="page-home" aria-label="Home">
+
+    <div class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-grid"></div>
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="pulse"></span>
+          Live Countdown Reminders
+        </div>
+        <h1>Never Miss A Deadline <br/><span class="accent">Again.</span></h1>
+        <p>TaskPulse tracks your tasks, counts down to each deadline in real-time, and sends you daily reminders so you always know exactly how much time is left.</p>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="showPage('add-task')">➕ Add Your First Task</button>
+          <button class="btn-outline"  onclick="showPage('how-it-works')">How It Works →</button>
+        </div>
+        <div class="hero-clock" id="liveClock">
+          <div class="clock-unit"><span class="clock-val" id="lc-h">00</span><span class="clock-lbl">Hours</span></div>
+          <div class="clock-unit"><span class="clock-val" id="lc-m">00</span><span class="clock-lbl">Minutes</span></div>
+          <div class="clock-unit"><span class="clock-val" id="lc-s">00</span><span class="clock-lbl">Seconds</span></div>
+          <div class="clock-unit"><span class="clock-val" id="lc-d">Mon</span><span class="clock-lbl">Day</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="features-section">
+      <p class="section-label">✦ Why TaskPulse</p>
+      <h2 class="section-title">Everything You Need to Stay on Track</h2>
+      <p class="section-sub">A complete task reminder system designed for students, professionals and anyone who values their time.</p>
+      <div class="features-grid">
+        <div class="feature-card"><div class="feature-icon">⏱️</div><h3>Live Countdown Timers</h3><p>Each task shows a live countdown broken into days, hours, minutes and seconds — updated every second so you always see exactly how long you have left.</p></div>
+        <div class="feature-card"><div class="feature-icon">🔔</div><h3>Daily Browser Reminders</h3><p>Enable browser notifications and TaskPulse will remind you every day about your pending tasks and how close each deadline is getting.</p></div>
+        <div class="feature-card"><div class="feature-icon">🎯</div><h3>Priority Levels</h3><p>Assign High, Medium or Low priority to every task. Filter and sort your task list to focus on what matters most at any given moment.</p></div>
+        <div class="feature-card"><div class="feature-icon">💾</div><h3>Auto-Save Locally</h3><p>All your tasks are saved automatically in your browser's local storage — no account needed. Your data stays private and is always available.</p></div>
+        <div class="feature-card"><div class="feature-icon">📊</div><h3>Progress Tracking</h3><p>Visual progress bars show how much time has elapsed for each task. Mark tasks complete and track your productivity over time.</p></div>
+        <div class="feature-card"><div class="feature-icon">📱</div><h3>Responsive Design</h3><p>TaskPulse works beautifully on desktops, tablets and mobile phones so you can check your tasks and countdowns from any device.</p></div>
+      </div>
+    </div>
+
+    <div class="slider-section">
+      <div class="slider-wrapper">
+        <p class="section-label" style="margin-bottom:0.5rem">✦ User Stories</p>
+        <h2 class="section-title" style="margin-bottom:2rem">What Our Users Say</h2>
+        <div class="slider-track">
+          <div class="slide active" id="slide-0">
+            <p class="slide-text">TaskPulse completely changed how I manage my university assignments. I can see exactly how many days, hours and minutes I have left for each submission. The daily reminders are a lifesaver.</p>
+            <div class="slide-author"><div class="slide-avatar">AS</div><div><div class="slide-name">Aisha Siddiqui</div><div class="slide-role">Computer Science Student, TMUC</div></div></div>
+          </div>
+          <div class="slide" id="slide-1">
+            <p class="slide-text">As a project manager, I need to track multiple deadlines at once. TaskPulse's priority system and live countdowns make it extremely easy to see at a glance which tasks need my attention first.</p>
+            <div class="slide-author"><div class="slide-avatar">RK</div><div><div class="slide-name">Rahul Khan</div><div class="slide-role">Project Manager, TechHub</div></div></div>
+          </div>
+          <div class="slide" id="slide-2">
+            <p class="slide-text">I used to miss important deadlines all the time. Since I started using TaskPulse, the browser notifications remind me every single day. I have not missed a single deadline in three months.</p>
+            <div class="slide-author"><div class="slide-avatar">MF</div><div><div class="slide-name">Maria Fatima</div><div class="slide-role">Freelance Designer</div></div></div>
+          </div>
+          <div class="slide" id="slide-3">
+            <p class="slide-text">Simple, fast and very effective. I love how my tasks are saved in the browser so I do not have to sign up or create an account. The countdown is accurate and the interface is clean and modern.</p>
+            <div class="slide-author"><div class="slide-avatar">ZA</div><div><div class="slide-name">Zaid Ahmed</div><div class="slide-role">Software Engineer</div></div></div>
+          </div>
+        </div>
+        <div class="slider-dots" id="sliderDots">
+          <div class="dot active" onclick="goSlide(0)"></div>
+          <div class="dot" onclick="goSlide(1)"></div>
+          <div class="dot" onclick="goSlide(2)"></div>
+          <div class="dot" onclick="goSlide(3)"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-section">
+      <div class="stat-card"><div class="stat-num" id="stat-total">0</div><div class="stat-label">Tasks Created</div></div>
+      <div class="stat-card"><div class="stat-num" id="stat-active">0</div><div class="stat-label">Active Tasks</div></div>
+      <div class="stat-card"><div class="stat-num" id="stat-done">0</div><div class="stat-label">Completed</div></div>
+      <div class="stat-card"><div class="stat-num text-danger" id="stat-overdue">0</div><div class="stat-label">Overdue</div></div>
+    </div>
+
+  </section>
+
+  <!-- ========== PAGE 2: DASHBOARD ========== -->
+  <section class="page" id="page-dashboard" aria-label="Dashboard">
+    <div class="dashboard">
+      <div class="page-header">
+        <div>
+          <h2>Dashboard</h2>
+          <p class="page-sub" id="dash-date"></p>
+        </div>
+        <button class="btn-primary" onclick="showPage('add-task')" style="font-size:0.9rem;padding:0.6rem 1.4rem">➕ New Task</button>
+      </div>
+      <div class="dash-overview">
+        <div class="overview-card"><div class="ov-icon total">📋</div><div class="ov-info"><h3 id="dash-total">0</h3><p>Total Tasks</p></div></div>
+        <div class="overview-card"><div class="ov-icon active">✅</div><div class="ov-info"><h3 id="dash-active">0</h3><p>Active Tasks</p></div></div>
+        <div class="overview-card"><div class="ov-icon overdue">🚨</div><div class="ov-info"><h3 id="dash-overdue">0</h3><p>Overdue</p></div></div>
+        <div class="overview-card"><div class="ov-icon done">🏆</div><div class="ov-info"><h3 id="dash-done">0</h3><p>Completed</p></div></div>
+      </div>
+      <div>
+        <h3 class="section-heading">⏳ Upcoming Deadlines</h3>
+        <div class="upcoming-tasks" id="upcomingList">
+          <div class="empty-state">
+            <div class="empty-icon">📭</div>
+            <h3>No tasks yet</h3>
+            <p>Add your first task to start tracking deadlines.</p>
+            <button class="btn-primary btn-sm" onclick="showPage('add-task')">Add a Task</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PAGE 3: ADD TASK ========== -->
+  <section class="page" id="page-add-task" aria-label="Add Task">
+    <div class="add-task-container">
+      <div class="page-header">
+        <div>
+          <h2>Add New Task</h2>
+          <p class="page-sub">Fill in the details and set your deadline</p>
+        </div>
+      </div>
+      <div class="form-card">
+        <form id="taskForm" onsubmit="submitTask(event)">
+          <div class="form-grid full">
+            <div class="form-group">
+              <label for="task-title">Task Title *</label>
+              <input type="text" id="task-title" class="form-control" placeholder="e.g. Submit Assignment, Pay Rent, Call Client…" required />
+            </div>
+          </div>
+          <div class="form-grid full">
+            <div class="form-group">
+              <label for="task-desc">Description</label>
+              <textarea id="task-desc" class="form-control" placeholder="Add details about this task (optional)…"></textarea>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="task-date">Due Date *</label>
+              <input type="date" id="task-date" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label for="task-time">Due Time *</label>
+              <input type="time" id="task-time" class="form-control" required />
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="task-priority">Priority *</label>
+              <select id="task-priority" class="form-control" required>
+                <option value="" disabled selected>Select priority…</option>
+                <option value="high">🔴 High</option>
+                <option value="medium">🟡 Medium</option>
+                <option value="low">🟢 Low</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="task-category">Category</label>
+              <select id="task-category" class="form-control">
+                <option value="General">General</option>
+                <option value="Work">Work</option>
+                <option value="Study">Study</option>
+                <option value="Personal">Personal</option>
+                <option value="Health">Health</option>
+                <option value="Finance">Finance</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom:1.5rem">
+            <label>Task Color</label>
+            <div class="color-group" id="colorGroup">
+              <div class="color-opt selected" data-color="#00e5ff" style="background:#00e5ff" onclick="selectColor(this)"></div>
+              <div class="color-opt" data-color="#7c3aed" style="background:#7c3aed" onclick="selectColor(this)"></div>
+              <div class="color-opt" data-color="#10b981" style="background:#10b981" onclick="selectColor(this)"></div>
+              <div class="color-opt" data-color="#f59e0b" style="background:#f59e0b" onclick="selectColor(this)"></div>
+              <div class="color-opt" data-color="#ef4444" style="background:#ef4444" onclick="selectColor(this)"></div>
+              <div class="color-opt" data-color="#ec4899" style="background:#ec4899" onclick="selectColor(this)"></div>
+            </div>
+          </div>
+          <button type="submit" class="btn-submit">⏱️ Set Reminder &amp; Save Task</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PAGE 4: MY TASKS ========== -->
+  <section class="page" id="page-my-tasks" aria-label="My Tasks">
+    <div class="tasks-container">
+      <div class="page-header">
+        <div>
+          <h2>My Tasks</h2>
+          <p class="page-sub" id="task-count-label">Loading…</p>
+        </div>
+      </div>
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="setFilter('all',this)">All</button>
+        <button class="filter-btn" onclick="setFilter('active',this)">Active</button>
+        <button class="filter-btn" onclick="setFilter('overdue',this)">Overdue</button>
+        <button class="filter-btn" onclick="setFilter('completed',this)">Completed</button>
+        <div class="spacer"></div>
+        <select class="sort-select" onchange="setSortAndRender(this.value)">
+          <option value="date-asc">Due Date ↑</option>
+          <option value="date-desc">Due Date ↓</option>
+          <option value="priority">Priority</option>
+          <option value="name">Name A–Z</option>
+        </select>
+      </div>
+      <div class="task-cards" id="taskList"></div>
+    </div>
+  </section>
+
+  <!-- ========== PAGE 5: REMINDERS ========== -->
+  <section class="page" id="page-reminders" aria-label="Reminders">
+    <div class="reminders-container">
+      <div class="page-header">
+        <div>
+          <h2>Reminders</h2>
+          <p class="page-sub">Manage your notification preferences</p>
+        </div>
+      </div>
+      <div class="reminder-card">
+        <h3>🔔 Browser Notifications</h3>
+        <p>Allow TaskPulse to send you browser notifications so you receive daily reminders about your tasks and countdowns.</p>
+        <div class="toggle-row">
+          <div style="display:flex;align-items:center;gap:0.75rem">
+            <span style="font-size:0.9rem;font-weight:600">Notifications</span>
+            <span class="notif-status" id="notifStatus">Checking…</span>
+          </div>
+          <div style="display:flex;gap:0.75rem;align-items:center">
+            <button class="btn-test" id="testNotifBtn" onclick="testNotification()">🔔 Send Test</button>
+            <button class="btn-test" id="enableNotifBtn" onclick="requestNotifPermission()">Enable</button>
+          </div>
+        </div>
+      </div>
+      <div class="reminder-card">
+        <h3>⏰ Daily Reminder Schedule</h3>
+        <p>TaskPulse checks for upcoming tasks every time you visit and reminds you automatically.</p>
+        <div class="notif-list">
+          <div class="notif-item"><div class="notif-icon">📅</div><div class="notif-info"><strong>Daily Morning Check</strong><small>A summary reminder of all pending tasks</small></div><div class="notif-time">9:00 AM</div></div>
+          <div class="notif-item"><div class="notif-icon">🌆</div><div class="notif-info"><strong>Evening Recap</strong><small>Review what is due tomorrow or this week</small></div><div class="notif-time">6:00 PM</div></div>
+        </div>
+      </div>
+      <div class="reminder-card">
+        <h3>📋 Task-Level Reminders</h3>
+        <p>The following tasks have upcoming deadlines. Notifications will be triggered if browser notifications are enabled.</p>
+        <div class="notif-list" id="taskReminderList">
+          <p style="color:var(--text-muted);font-size:0.88rem">No active tasks found. Add tasks to see them here.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PAGE 6: HOW IT WORKS ========== -->
+  <section class="page" id="page-how-it-works" aria-label="How It Works">
+    <div class="how-container">
+      <div class="page-header">
+        <div>
+          <h2>How It Works</h2>
+          <p class="page-sub">Get started in just a few simple steps</p>
+        </div>
+      </div>
+      <div class="steps-timeline">
+        <div class="step-row">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3>Add Your Task</h3>
+            <p>Go to <strong>Add Task</strong> and fill in your task title, description, due date, due time, priority level and a colour tag to identify it visually.</p>
+            <div class="step-demo"><span class="highlight">Task Title:</span> Submit Unit 13 Assignment<br/><span class="highlight">Due Date:</span> 30 May 2026 &nbsp;&nbsp;<span class="highlight">Due Time:</span> 11:59 PM<br/><span class="highlight">Priority:</span> 🔴 High</div>
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3>View the Live Countdown</h3>
+            <p>Once saved, every task displays a real-time countdown that ticks down second by second, split into <strong>Days · Hours · Minutes · Seconds</strong>.</p>
+            <div class="step-demo"><span class="highlight">⏳ Time Remaining:</span><br/><span style="font-family:'Oxanium',sans-serif;font-size:1.2rem;color:var(--accent)">02d &nbsp;14h &nbsp;37m &nbsp;22s</span></div>
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3>Enable Daily Reminders</h3>
+            <p>Go to <strong>Reminders</strong> and click <em>Enable</em> to grant browser notification permission. You will then receive a daily reminder with all pending tasks.</p>
+            <div class="step-demo"><span class="highlight">🔔 Example:</span><br/>"You have 3 tasks pending. <em>Submit Assignment</em> is due in 2 days!"</div>
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <h3>Mark Complete &amp; Track Progress</h3>
+            <p>Click the <strong>✓ Complete</strong> button once you finish a task. A progress bar shows how much time has elapsed relative to the total duration.</p>
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">5</div>
+          <div class="step-body">
+            <h3>Filter &amp; Sort Your Tasks</h3>
+            <p>On <strong>My Tasks</strong> filter by All, Active, Overdue or Completed. Sort by due date, priority or name to focus on what matters most.</p>
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">6</div>
+          <div class="step-body">
+            <h3>Everything Saved Automatically</h3>
+            <p>All tasks are saved in your browser's <strong>localStorage</strong>. No server, no account, no login required. Your data is private and always available.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PAGE 7: ABOUT ========== -->
+  <section class="page" id="page-about" aria-label="About">
+    <div class="about-container">
+      <div class="page-header"><div><h2>About TaskPulse</h2></div></div>
+      <div class="about-hero">
+        <h2>Built to Keep You Ahead of Your Deadlines</h2>
+        <p>TaskPulse was created by a team of developers and designers who believe that managing your time should be simple, visual and stress-free.</p>
+      </div>
+      <div class="two-col-grid">
+        <div class="info-panel"><h3>🎯 Our Mission</h3><p>To provide every student, professional and individual with a free, fast and beautiful tool that makes deadline management completely effortless.</p></div>
+        <div class="info-panel"><h3>🔒 Privacy First</h3><p>All task data is stored locally in your browser using the Web Storage API. No data is ever sent to any server, and no account is required.</p></div>
+      </div>
+      <p class="section-label" style="text-align:left;margin-top:2.5rem;margin-bottom:0.5rem">✦ Our Values</p>
+      <div class="values-grid">
+        <div class="value-card"><div class="icon">⚡</div><h4>Speed</h4><p>Lightweight static website. Loads instantly and runs entirely in the browser with zero server dependencies.</p></div>
+        <div class="value-card"><div class="icon">🎨</div><h4>Design</h4><p>Every pixel has been considered to create an interface that is both beautiful and functional.</p></div>
+        <div class="value-card"><div class="icon">♿</div><h4>Accessibility</h4><p>Follows HTML5 semantic standards with ARIA labels, keyboard navigation and high contrast colours.</p></div>
+        <div class="value-card"><div class="icon">🆓</div><h4>Free Forever</h4><p>Completely free with no ads, no subscriptions and no hidden costs. Available to everyone.</p></div>
+      </div>
+      <p class="section-label" style="text-align:left;margin-top:2.5rem;margin-bottom:0.5rem">✦ Meet the Team</p>
+      <div class="team-grid">
+        <div class="team-card"><div class="team-avatar" style="background:linear-gradient(135deg,#00e5ff,#7c3aed)">AJ</div><h4>Ali Javed</h4><small>Lead Developer</small></div>
+        <div class="team-card"><div class="team-avatar" style="background:linear-gradient(135deg,#10b981,#00e5ff)">SN</div><h4>Sara Nadeem</h4><small>UI/UX Designer</small></div>
+        <div class="team-card"><div class="team-avatar" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">OM</div><h4>Omar Malik</h4><small>Backend Engineer</small></div>
+        <div class="team-card"><div class="team-avatar" style="background:linear-gradient(135deg,#ec4899,#7c3aed)">FA</div><h4>Fatima Aziz</h4><small>QA Engineer</small></div>
+      </div>
+      <div class="tech-panel">
+        <h3>🛠️ Technologies Used</h3>
+        <div class="tech-tags">
+          <span class="tech-tag accent">HTML5</span>
+          <span class="tech-tag purple">CSS3</span>
+          <span class="tech-tag warning">Vanilla JavaScript</span>
+          <span class="tech-tag success">Web Storage API</span>
+          <span class="tech-tag danger">Notifications API</span>
+          <span class="tech-tag accent">Google Fonts</span>
+          <span class="tech-tag purple">Oxanium Font</span>
+          <span class="tech-tag warning">Nunito Font</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PAGE 8: CONTACT ========== -->
+  <section class="page" id="page-contact" aria-label="Contact">
+    <div class="contact-container">
+      <div class="page-header">
+        <div>
+          <h2>Contact Us</h2>
+          <p class="page-sub">Have a question or feedback? We would love to hear from you.</p>
+        </div>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="info-card"><div class="info-icon">📧</div><div class="info-text"><strong>Email</strong><span>support@taskpulse.io</span></div></div>
+          <div class="info-card"><div class="info-icon">🌐</div><div class="info-text"><strong>Website</strong><span>www.taskpulse.io</span></div></div>
+          <div class="info-card"><div class="info-icon">📍</div><div class="info-text"><strong>Location</strong><span>Islamabad, Pakistan</span></div></div>
+          <div class="info-card"><div class="info-icon">🕐</div><div class="info-text"><strong>Support Hours</strong><span>Mon–Fri, 9am – 6pm PKT</span></div></div>
+          <div style="margin-top:0.5rem">
+            <h3 class="section-heading">FAQ</h3>
+            <div class="faq-list">
+              <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>Is my data stored on a server?</span><span class="arrow">▼</span></div><div class="faq-a">No. All data is stored entirely in your browser's localStorage. Nothing is sent to any external server.</div></div>
+              <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>Can I use this on mobile?</span><span class="arrow">▼</span></div><div class="faq-a">Yes! TaskPulse is fully responsive and works on all screen sizes including smartphones and tablets.</div></div>
+              <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>How do notifications work?</span><span class="arrow">▼</span></div><div class="faq-a">TaskPulse uses the browser's Web Notifications API. Grant permission once, then notifications are sent via JavaScript when the page is open.</div></div>
+              <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>What happens when a task expires?</span><span class="arrow">▼</span></div><div class="faq-a">Expired tasks are marked as Overdue with a red indicator. The countdown shows 00d 00h 00m 00s until you delete or complete the task.</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="form-card">
+          <h3 style="font-family:'Oxanium',sans-serif;font-weight:700;font-size:1.1rem;margin-bottom:1.5rem">Send Us a Message</h3>
+          <form onsubmit="submitContact(event)">
+            <div class="form-grid full" style="margin-bottom:1.25rem"><div class="form-group"><label for="c-name">Full Name *</label><input type="text" id="c-name" class="form-control" placeholder="Your name" required /></div></div>
+            <div class="form-grid full" style="margin-bottom:1.25rem"><div class="form-group"><label for="c-email">Email Address *</label><input type="email" id="c-email" class="form-control" placeholder="you@example.com" required /></div></div>
+            <div class="form-grid full" style="margin-bottom:1.25rem"><div class="form-group"><label for="c-subject">Subject *</label><select id="c-subject" class="form-control" required><option value="" disabled selected>Select a subject…</option><option>General Enquiry</option><option>Bug Report</option><option>Feature Request</option><option>Other</option></select></div></div>
+            <div class="form-grid full" style="margin-bottom:1.25rem"><div class="form-group"><label for="c-msg">Message *</label><textarea id="c-msg" class="form-control" style="min-height:130px" placeholder="Write your message here…" required></textarea></div></div>
+            <button type="submit" class="btn-submit">📨 Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="nav-logo" style="cursor:default">⏰ Task<span>Pulse</span><span class="dot">.</span></div>
+        <p>A smart task reminder website that counts down to your deadlines in real time and keeps you on track every single day.</p>
+      </div>
+      <div class="footer-col"><h4>Navigation</h4><ul><li><a href="#" onclick="showPage('home')">Home</a></li><li><a href="#" onclick="showPage('dashboard')">Dashboard</a></li><li><a href="#" onclick="showPage('add-task')">Add Task</a></li><li><a href="#" onclick="showPage('my-tasks')">My Tasks</a></li></ul></div>
+      <div class="footer-col"><h4>Features</h4><ul><li><a href="#" onclick="showPage('reminders')">Reminders</a></li><li><a href="#" onclick="showPage('how-it-works')">How It Works</a></li><li><a href="#" onclick="showPage('about')">About</a></li><li><a href="#" onclick="showPage('contact')">Contact</a></li></ul></div>
+      <div class="footer-col"><h4>Legal</h4><ul><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Use</a></li><li><a href="#">Cookie Policy</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 TaskPulse. Built with ❤️ for Unit 13 — Website Design and Development, TMUC.</p>
+      <p style="color:var(--text-muted);font-size:0.78rem">HTML5 · CSS3 · Vanilla JS · localStorage · Web Notifications API</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Toast container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ==================== SCRIPTS (order matters) ==================== -->
+<script src="js/storage.js"></script>
+<script src="js/countdown.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/tasks.js"></script>
+<script src="js/notifications.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
